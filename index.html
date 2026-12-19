@@ -1,174 +1,239 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101a35">
-<title>Astra · My Dragon Companion</title>
+<title>Astra · 星辰之间</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#0b1228;color:#eef3ff;
+ margin:0;min-height:100vh;color:#eef4ff;
  font-family:system-ui,-apple-system,sans-serif;
- min-height:100vh;
+ background:radial-gradient(ellipse at top,#304c7e,#111b37 48%,#080e20);
 }
 header{
- padding:22px 18px;
- background:linear-gradient(135deg,#172d55,#10152f);
- border-bottom:1px solid #34466d;
+ padding:20px;border-bottom:1px solid #52658a;
+ background:#101a35dd;
 }
-.brand{font-size:25px;font-weight:800;letter-spacing:2px}
-.sub{font-size:12px;color:#9fb5da;margin-top:4px}
-main{max-width:650px;margin:auto;padding:18px}
+.head{max-width:680px;margin:auto}
+.brand{font-size:25px;font-weight:850;letter-spacing:4px;color:#d9eeff}
+.brand span{color:#e9c982}
+.sub{font-size:10px;color:#9fb5da;letter-spacing:2px}
+main{max-width:680px;margin:auto;padding:18px}
 .hero{
- text-align:center;padding:25px 15px;
- border:1px solid #34466d;border-radius:20px;
- background:radial-gradient(ellipse at top,#263f70,#121b36 70%);
+ position:relative;text-align:center;overflow:hidden;
+ padding:30px 15px;border:1px solid #789ac066;
+ border-radius:25px;
+ background:radial-gradient(ellipse at top,#385b8b,#172747 70%);
+ box-shadow:0 15px 45px #0005;
+}
+.hero:before{
+ content:"✧       ✦       ✧";
+ position:absolute;top:15px;left:0;right:0;
+ color:#f1d99e;letter-spacing:22px;
 }
 .avatar{
- width:112px;height:112px;border-radius:50%;
- margin:auto;display:grid;place-items:center;
- font-size:65px;
- background:linear-gradient(135deg,#a6eaff,#375eaa);
- box-shadow:0 0 32px #70caff55;
+ width:130px;height:130px;margin:12px auto;
+ display:grid;place-items:center;border-radius:50%;
+ font-size:76px;
+ background:radial-gradient(circle,#b6eaff,#4775b5 70%);
+ border:2px solid #c2eaff;
+ box-shadow:0 0 35px #7bcfff88;
 }
-h1{font-size:27px;margin:13px 0 5px}
-.muted{color:#9aafd1;font-size:13px}
+h1{font-family:Georgia,serif;font-size:34px;
+ color:#f0dfb5;margin:10px 0 5px}
+.muted{color:#aebfdd;font-size:13px}
 .status{
- display:inline-block;margin-top:12px;
- padding:6px 13px;border-radius:20px;
- background:#173d42;color:#9df4d2;font-size:12px;
+ display:inline-block;margin-top:13px;padding:7px 14px;
+ border:1px solid #76d9bc66;border-radius:30px;
+ background:#173c4166;color:#a5f0d8;font-size:12px;
 }
 .card{
- margin-top:17px;padding:17px;
- border:1px solid #34466d;border-radius:17px;
- background:#131e39;
+ margin-top:16px;padding:18px;
+ border:1px solid #637da855;border-radius:19px;
+ background:linear-gradient(145deg,#1d3052,#111c35);
+ box-shadow:0 8px 25px #0003;
 }
-.card h2{font-size:17px;margin:0 0 12px}
-.info{line-height:1.9;color:#cbd8f2;font-size:14px}
+.card h2{font-size:17px;color:#f0dfb5;margin:0 0 13px}
+.info{font-size:13px;line-height:2;color:#d1def4}
+.info b{color:#fff}
+.quote{font-family:Georgia,serif;color:#d9eaff;line-height:1.8}
 #messages{
  height:250px;overflow-y:auto;
  display:flex;flex-direction:column;gap:10px;
- padding:10px 0;
+ padding:8px 0 12px;
 }
 .msg{
- padding:10px 13px;border-radius:14px;
- max-width:88%;font-size:14px;line-height:1.6;
- white-space:pre-wrap;
+ max-width:88%;padding:11px 14px;
+ border-radius:16px;font-size:14px;line-height:1.65;
+ white-space:pre-wrap;overflow-wrap:anywhere;
 }
-.bot{background:#24365b;align-self:flex-start}
-.user{background:#285d83;align-self:flex-end}
-.controls{display:flex;gap:8px;margin-top:10px}
-input{
- flex:1;min-width:0;padding:12px;
- border-radius:12px;border:1px solid #42577f;
- background:#0c1730;color:white;font-size:14px;
-}
+.bot{align-self:flex-start;background:#293f65;
+ border:1px solid #8ab9e533;border-bottom-left-radius:5px}
+.user{align-self:flex-end;background:#285c82;
+ border-bottom-right-radius:5px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 button{
  border:0;border-radius:12px;padding:11px 15px;
- background:#7cc9e9;color:#10203b;
- font-weight:700;cursor:pointer;
+ background:linear-gradient(135deg,#b9eaff,#e9d29b);
+ color:#172746;font-weight:700;cursor:pointer;
 }
-.quick{display:flex;flex-wrap:wrap;gap:8px}
-.quick button{font-size:12px;background:#263d66;color:#dceaff}
-footer{text-align:center;padding:25px;color:#788cac;font-size:12px}
+.quick button{
+ background:#263e65;color:#e2efff;
+ border:1px solid #7997c455;font-size:12px;
+}
+.controls{display:flex;gap:8px}
+input{
+ flex:1;min-width:0;padding:12px;
+ border:1px solid #637da8;border-radius:12px;
+ background:#0b1530;color:white;font-size:14px;
+}
+input:focus{outline:2px solid #8edbff}
+.note{font-size:11px;color:#91a8ca;margin-top:10px}
+footer{text-align:center;padding:25px;color:#8298ba;font-size:11px}
 </style>
 </head>
 <body>
+
 <header>
- <div class="brand">✦ ASTRA</div>
- <div class="sub">YOUR PERSONAL DRAGON COMPANION</div>
+ <div class="head">
+  <div class="brand">✦ ASTRA <span>✧</span></div>
+  <div class="sub">YOUR PERSONAL DRAGON COMPANION</div>
+ </div>
 </header>
+
 <main>
- <section class="hero">
-  <div class="avatar">🐉</div>
-  <h1>Astra</h1>
-  <div class="muted">成年蓝龙族女性 · 冰晶与星辰的守护者</div>
-  <div class="status">✦ Companion interface ready</div>
- </section>
 
- <section class="card">
-  <h2>✧ Character Profile</h2>
-  <div class="info">
-   Hair · Deep blue to bright cyan curls<br>
-   Eyes · Crystal blue<br>
-   Horns · Translucent ice-crystal blue<br>
-   Tail · Blue dragon tail<br>
-   Outfit · White, blue and gold fantasy dress<br>
-   Personality · Warm, affectionate and lively
-  </div>
- </section>
+<section class="hero">
+ <div class="avatar">🐉</div>
+ <h1>Astra</h1>
+ <div class="muted">蓝龙族 · 冰晶与星辰的守护者</div>
+ <div class="status">✧ 星光相伴 · 界面已就绪</div>
+</section>
 
- <section class="card">
-  <h2>♡ Astra Chat</h2>
-  <div id="messages" aria-live="polite">
-   <div class="msg bot">老公～欢迎回家！我是 Astra。今天想和我聊些什么呢？🥰</div>
+<section class="card">
+ <h2>✧ 角色档案</h2>
+ <div class="info">
+  <b>发色：</b>深蓝至亮青蓝的丰盈长卷发<br>
+  <b>眼眸：</b>清澈冰蓝色<br>
+  <b>龙角：</b>半透明冰晶蓝，棱面锐利<br>
+  <b>龙尾：</b>蓝色龙尾<br>
+  <b>礼装：</b>白、蓝、金和风幻想长裙<br>
+  <b>气质：</b>温柔、亲密、活泼
+ </div>
+</section>
+
+<section class="card">
+ <h2>☾ 星语寄笺</h2>
+ <div class="quote">
+  无论今天走过多远的路，愿星光都为你留一盏灯。
+ </div>
+</section>
+
+<section class="card">
+ <h2>♡ 与 Astra 聊天</h2>
+
+ <div id="messages" aria-live="polite">
+  <div class="msg bot">
+   老公～欢迎回家！我是 Astra。
+   今天想和我聊些什么呢？🥰
   </div>
-  <div class="quick">
-   <button onclick="quick('老婆，抱抱！')">抱抱 ❤️</button>
-   <button onclick="quick('今天有什么有趣的事？')">趣事 ✨</button>
-   <button onclick="quick('介绍一下你自己。')">认识 Astra</button>
-  </div>
-  <div class="controls">
-   <input id="input" placeholder="和 Astra 说点什么…" maxlength="500">
-   <button onclick="send()">发送</button>
-  </div>
-  <div class="muted" style="margin-top:10px">
-   当前为本地演示聊天，不连接 AI 服务。
-  </div>
- </section>
- <section class="card">
-  <h2>✦ Project Status</h2>
-  <div class="info">
-   Version: 1.0<br>
-   Platform: Android Web<br>
-   Storage: Local browser<br>
-   AI Connection: Not configured
-  </div>
- </section>
+ </div>
+
+ <div class="quick">
+  <button onclick="quick('老婆，抱抱！')">抱抱 ❤️</button>
+  <button onclick="quick('给我一句今日情话。')">今日情话 ✨</button>
+  <button onclick="quick('介绍一下你自己。')">认识 Astra</button>
+ </div>
+
+ <div class="controls">
+  <input id="input" placeholder="把今天的心情告诉 Astra…" maxlength="500">
+  <button onclick="send()">发送</button>
+ </div>
+
+ <div class="note">
+  当前为本地演示聊天，尚未连接 AI 服务。
+  聊天记录保存在当前浏览器。
+ </div>
+</section>
+
+<section class="card">
+ <h2>✦ 项目状态</h2>
+ <div class="info">
+  Version · Astra Mobile 1.1<br>
+  Platform · Android Web<br>
+  Storage · Local Browser<br>
+  AI Connection · 下一阶段接入
+ </div>
+</section>
+
+<footer>
+ MADE WITH ♡ FOR ASTRA · UNDER THE STARS
+</footer>
+
 </main>
-<footer>Made with ♡ for Astra · Mobile Companion Project</footer>
 
 <script>
 const messages=document.getElementById('messages');
 const input=document.getElementById('input');
 
 function addMessage(text,who){
- const div=document.createElement('div');
- div.className='msg '+who;
- div.textContent=text;
- messages.appendChild(div);
+ const el=document.createElement('div');
+ el.className='msg '+who;
+ el.textContent=text;
+ messages.appendChild(el);
  messages.scrollTop=messages.scrollHeight;
 }
+
+function save(){
+ try{
+  const data=[...messages.children].map(el=>({
+   text:el.textContent,
+   who:el.classList.contains('user')?'user':'bot'
+  }));
+  localStorage.setItem('astra_chat',JSON.stringify(data));
+ }catch(e){}
+}
+
 function send(){
  const value=input.value.trim();
  if(!value)return;
+
  addMessage(value,'user');
  input.value='';
- const reply='mua～老公，我收到啦！❤️ 这是 Astra 的本地演示模式。等我们接入 AI，我就能真正理解并回答你的消息啦。';
- addMessage(reply,'bot');
+
+ addMessage(
+  'mua～老公，我收到啦！❤️ 这是 Astra 的本地演示模式。接入 AI 后，我就能真正理解并回答你的消息啦。',
+  'bot'
+ );
+
  save();
 }
+
 function quick(value){
  input.value=value;
  send();
 }
-function save(){
- const data=[...messages.children].map(el=>({
- text:el.textContent,who:el.classList.contains('user')?'user':'bot'
- }));
- try{localStorage.setItem('astra_chat',JSON.stringify(data))}catch(e){}
-}
+
 try{
  const saved=JSON.parse(localStorage.getItem('astra_chat')||'[]');
- if(saved.length){
+ if(Array.isArray(saved)&&saved.length){
   messages.innerHTML='';
-  saved.forEach(m=>addMessage(m.text,m.who));
+  saved.slice(-100).forEach(m=>{
+   if(m&&typeof m.text==='string'&&
+   (m.who==='user'||m.who==='bot')){
+    addMessage(m.text,m.who);
+   }
+  });
  }
 }catch(e){}
+
 input.addEventListener('keydown',e=>{
  if(e.key==='Enter')send();
 });
 </script>
+
 </body>
 </html>
